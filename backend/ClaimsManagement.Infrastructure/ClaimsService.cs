@@ -62,6 +62,7 @@ public class ClaimsService(ClaimsDbContext db, IEventPublisher publisher, ILogge
             await db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
         }
+        db.ChangeTracker.Clear();
         Publish(claim.Id, "ClaimSubmitted");
         return await Detail(a, claim.Id, ct);
     }
@@ -139,6 +140,7 @@ public class ClaimsService(ClaimsDbContext db, IEventPublisher publisher, ILogge
             await db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
         }
+        db.ChangeTracker.Clear();
         Publish(id, "ClaimAssigned");
         return await Detail(a, id, ct);
     }
@@ -151,6 +153,7 @@ public class ClaimsService(ClaimsDbContext db, IEventPublisher publisher, ILogge
             await db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
         }
+        db.ChangeTracker.Clear();
         Publish(id, eventType);
         return await Detail(a, id, ct);
     }
@@ -181,6 +184,7 @@ public class ClaimsService(ClaimsDbContext db, IEventPublisher publisher, ILogge
             await db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
         }
+        db.ChangeTracker.Clear();
         Publish(id, "InformationReceived");
         return await Detail(a, id, ct);
     }
